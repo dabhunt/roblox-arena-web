@@ -1,0 +1,136 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { rps, rpsPlayUrl } from '../../lib/site';
+import { absoluteUrl, videoGameJsonLd, faqJsonLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games');
+  return games.map((game) => ({
+    params: { slug: game.id },
+    props: { game },
+  }));
+}
+
+const { game } = Astro.props;
+const { Content } = await render(game);
+const url = absoluteUrl(`/games/${game.id}/`);
+const playUrl = game.data.robloxUrl
+  ? `${game.data.robloxUrl}${game.data.robloxUrl.includes('?') ? '&' : '?'}utm_source=robloxarena&utm_medium=web&utm_campaign=game_page`
+  : undefined;
+
+const isRps = game.id === rps.slug;
+
+const rpsFaqs = [
+  {
+    question: 'What is Rock Paper Switchers?',
+    answer:
+      'Rock Paper Switchers is a new Roblox mind-game battle royale where combat is rock-paper-scissors. Players switch forms, read the lobby, and compete to be last one standing.',
+  },
+  {
+    question: 'Is Rock Paper Switchers a fighting game or a battle royale?',
+    answer:
+      'Both. It uses battle royale elimination pressure with fighting-readable rock-paper-scissors combat instead of shooter aim.',
+  },
+  {
+    question: 'Is Rock Paper Switchers new and trending on Roblox?',
+    answer:
+      'Yes — it is a new fighting / battle royale experience on Roblox built around mind games and party-competitive rounds.',
+  },
+  {
+    question: 'Where can I play Rock Paper Switchers?',
+    answer: `Play on Roblox at ${rps.robloxUrl}`,
+  },
+];
+
+const jsonLd = [
+  videoGameJsonLd({
+    name: game.data.name,
+    description: game.data.description,
+    url,
+    playUrl: playUrl ?? url,
+    genre: game.data.genre,
+  }),
+];
+
+if (isRps) {
+  jsonLd.push(faqJsonLd(rpsFaqs));
+}
+---
+
+<BaseLayout
+  title={game.data.name}
+  description={game.data.description}
+  canonicalPath={`/games/${game.id}/`}
+  jsonLd={jsonLd}
+>
+  <article class="animate-rise">
+    <header class="border-b border-white/8 pb-8">
+      <div class="flex flex-wrap items-center gap-2">
+        <span
+          class:list={[
+            'rounded-full px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider',
+            game.data.status === 'new' && 'bg-amber/15 text-amber',
+            game.data.status === 'trending' && 'bg-cyan/15 text-cyan',
+            game.data.status === 'classic' && 'bg-white/10 text-fog',
+          ]}
+        >
+          {game.data.status}
+        </span>
+        <span class="text-xs uppercase tracking-wider text-slate">{game.data.genre.join(' · ')}</span>
+      </div>
+      <h1 class="mt-3 font-display text-4xl font-extrabold text-snow">{game.data.name}</h1>
+      <p class="mt-4 text-lg text-slate">{game.data.description}</p>
+      {
+        playUrl && (
+          <a
+            href={isRps ? rpsPlayUrl('game_page') : playUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex rounded-lg bg-cyan px-4 py-2.5 text-sm font-semibold text-ink hover:bg-snow"
+          >
+            Play on Roblox
+          </a>
+        )
+      }
+    </header>
+
+    {
+      game.data.whyPlay.length > 0 && (
+        <section class="mt-8">
+          <h2 class="font-display text-2xl font-bold text-snow">Why play</h2>
+          <ul class="mt-4 space-y-2">
+            {game.data.whyPlay.map((reason) => (
+              <li class="flex gap-3 text-fog">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
+                <span>{reason}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <div
+      class="mt-8 space-y-4 text-[1.05rem] leading-relaxed text-fog [&_a]:text-cyan [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-snow [&_li]:ml-5 [&_li]:list-disc [&_p]:text-fog [&_strong]:text-snow"
+    >
+      <Content />
+    </div>
+
+    {
+      isRps && (
+        <section class="mt-12 rounded-2xl border border-white/8 bg-ink-3/40 p-6">
+          <h2 class="font-display text-2xl font-bold text-snow">FAQ</h2>
+          <dl class="mt-4 space-y-5">
+            {rpsFaqs.map((faq) => (
+              <div>
+                <dt class="font-semibold text-snow">{faq.question}</dt>
+                <dd class="mt-1 text-sm leading-relaxed text-slate">{faq.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>

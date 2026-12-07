@@ -1,0 +1,30 @@
+---
+import { site, rps, rpsPlayUrl } from '../lib/site';
+---
+
+<footer class="mt-16 border-t border-white/5 bg-ink-2/60">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-[1.4fr_1fr] sm:px-6">
+    <div>
+      <p class="font-display text-lg font-bold text-snow">{site.name}</p>
+      <p class="mt-2 max-w-md text-sm leading-relaxed text-slate">
+        Daily Roblox news, listicles, and game guides. We also make
+        <a class="text-cyan link-underline" href={`/games/${rps.slug}/`}>{rps.name}</a>
+        — a new mind-game battle royale on Roblox.
+      </p>
+    </div>
+    <div class="sm:text-right">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amber">New &amp; Trending</p>
+      <a
+        href={rpsPlayUrl('footer')}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 inline-block text-sm font-medium text-fog link-underline hover:text-cyan"
+      >
+        Play {rps.name} on Roblox
+      </a>
+      <p class="mt-6 text-xs text-slate">
+        © {new Date().getFullYear()} {site.name}. Not affiliated with Roblox Corporation.
+      </p>
+    </div>
+  </div>
+</footer>

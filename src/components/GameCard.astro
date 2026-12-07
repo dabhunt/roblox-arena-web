@@ -1,0 +1,32 @@
+---
+interface Props {
+  href: string;
+  name: string;
+  description: string;
+  status: string;
+  genre: string[];
+}
+
+const { href, name, description, status, genre } = Astro.props;
+---
+
+<a
+  href={href}
+  class="block rounded-2xl border border-white/8 bg-ink-3/50 p-5 transition duration-300 hover:-translate-y-0.5 hover:border-cyan/30"
+>
+  <div class="flex items-center justify-between gap-3">
+    <h3 class="font-display text-lg font-bold text-snow">{name}</h3>
+    <span
+      class:list={[
+        'rounded-full px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider',
+        status === 'new' && 'bg-amber/15 text-amber',
+        status === 'trending' && 'bg-cyan/15 text-cyan',
+        status === 'classic' && 'bg-white/10 text-fog',
+      ]}
+    >
+      {status}
+    </span>
+  </div>
+  <p class="mt-2 text-sm leading-relaxed text-slate">{description}</p>
+  <p class="mt-3 text-xs text-fog/70">{genre.join(' · ')}</p>
+</a>

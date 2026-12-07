@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #070b12;
+  --color-ink-2: #0d1420;
+  --color-ink-3: #141e2e;
+  --color-slate: #8b9bb4;
+  --color-fog: #c5d0e0;
+  --color-snow: #eef3f9;
+  --color-cyan: #2ee6d6;
+  --color-cyan-dim: #1aa89c;
+  --color-amber: #f5a524;
+  --color-amber-dim: #c47d12;
+  --color-danger: #ff4d6d;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink text-snow antialiased;
+    font-family: var(--font-body);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% -10%, rgb(46 230 214 / 0.12), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 90% 0%, rgb(245 165 36 / 0.08), transparent 50%),
+      linear-gradient(180deg, var(--color-ink) 0%, var(--color-ink-2) 100%);
+    background-attachment: fixed;
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: rgb(46 230 214 / 0.35);
+    color: white;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .arena-grid {
+    background-image:
+      linear-gradient(rgb(46 230 214 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(46 230 214 / 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent);
+  }
+
+  .animate-rise {
+    animation: rise 0.7s var(--ease-out-soft) both;
+  }
+
+  .animate-rise-delay {
+    animation: rise 0.7s var(--ease-out-soft) 0.12s both;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1.5px;
+    transition: background-size 0.25s var(--ease-out-soft);
+  }
+
+  .link-underline:hover {
+    background-size: 100% 1.5px;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

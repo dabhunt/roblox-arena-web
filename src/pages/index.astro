@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import GameCard from '../components/GameCard.astro';
+import { site, rps, rpsPlayUrl } from '../lib/site';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const games = (await getCollection('games')).sort((a, b) => a.data.order - b.data.order);
+const latest = posts.slice(0, 5);
+const featuredGames = games.slice(0, 4);
+---
+
+<BaseLayout title={site.name} description={site.description} canonicalPath="/">
+  <section class="relative overflow-hidden rounded-3xl border border-white/8 bg-ink-2/70 px-6 py-12 sm:px-10 sm:py-16 animate-rise">
+    <div class="pointer-events-none absolute inset-0 arena-grid"></div>
+    <div class="relative max-w-2xl">
+      <p class="font-display text-sm font-bold uppercase tracking-[0.22em] text-cyan">
+        {site.name}
+      </p>
+      <h1 class="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-snow text-balance sm:text-5xl">
+        Top Roblox games &amp; news, cut for players who want the next lobby.
+      </h1>
+      <p class="mt-4 max-w-xl text-base leading-relaxed text-slate sm:text-lg">
+        Daily listicles, fighting &amp; battle royale coverage, and a New &amp; Trending pick —
+        including {rps.name}.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href="/blog/"
+          class="inline-flex rounded-lg bg-cyan px-4 py-2.5 text-sm font-semibold text-ink hover:bg-snow"
+        >
+          Read the desk
+        </a>
+        <a
+          href="/top/"
+          class="inline-flex rounded-lg border border-white/15 px-4 py-2.5 text-sm font-medium text-fog hover:border-cyan/40 hover:text-cyan"
+        >
+          Top lists
+        </a>
+        <a
+          href={rpsPlayUrl('home_hero')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex rounded-lg border border-amber/40 px-4 py-2.5 text-sm font-medium text-amber hover:bg-amber/10"
+        >
+          Play {rps.name}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-14 animate-rise-delay">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="font-display text-2xl font-bold text-snow">Latest from the desk</h2>
+      <a href="/blog/" class="text-sm text-cyan link-underline">All posts</a>
+    </div>
+    <div class="mt-4">
+      {
+        latest.map((post) => (
+          <PostCard
+            href={`/blog/${post.id}/`}
+            title={post.data.title}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            category={post.data.category}
+            tags={post.data.tags}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mt-14">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="font-display text-2xl font-bold text-snow">Games on our radar</h2>
+      <a href="/games/" class="text-sm text-cyan link-underline">All games</a>
+    </div>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      {
+        featuredGames.map((game) => (
+          <GameCard
+            href={`/games/${game.id}/`}
+            name={game.data.name}
+            description={game.data.description}
+            status={game.data.status}
+            genre={game.data.genre}
+          />
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

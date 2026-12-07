@@ -1,0 +1,90 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { absoluteUrl, articleJsonLd, itemListJsonLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const url = absoluteUrl(`/blog/${post.id}/`);
+const published = post.data.pubDate.toISOString();
+const modified = (post.data.updatedDate ?? post.data.pubDate).toISOString();
+
+const jsonLd = [
+  articleJsonLd({
+    title: post.data.title,
+    description: post.data.description,
+    url,
+    datePublished: published,
+    dateModified: modified,
+    tags: post.data.tags,
+  }),
+];
+
+if (post.data.category === 'listicle') {
+  const headings = post.body?.match(/^##\s+(.+)$/gm) ?? [];
+  const items = headings.slice(0, 12).map((h, i) => ({
+    name: h.replace(/^##\s+/, ''),
+    position: i + 1,
+  }));
+  if (items.length) {
+    jsonLd.push(
+      itemListJsonLd({
+        name: post.data.title,
+        description: post.data.description,
+        url,
+        items,
+      }),
+    );
+  }
+}
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  canonicalPath={`/blog/${post.id}/`}
+  jsonLd={jsonLd}
+>
+  <article class="animate-rise">
+    <header class="border-b border-white/8 pb-8">
+      <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wider text-slate">
+        <span class="rounded bg-ink-3 px-2 py-0.5 text-cyan">{post.data.category}</span>
+        <time datetime={published}>
+          {
+            post.data.pubDate.toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            })
+          }
+        </time>
+      </div>
+      <h1 class="mt-3 font-display text-3xl font-extrabold leading-tight text-snow text-balance sm:text-4xl">
+        {post.data.title}
+      </h1>
+      <p class="mt-4 text-lg text-slate">{post.data.description}</p>
+    </header>
+    <div
+      class="prose-arena mt-8 space-y-4 text-[1.05rem] leading-relaxed text-fog [&_a]:text-cyan [&_a]:underline-offset-2 hover:[&_a]:underline [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-snow [&_h3]:mt-8 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-snow [&_li]:ml-5 [&_li]:list-disc [&_ol>li]:list-decimal [&_p]:text-fog [&_strong]:text-snow [&_table]:w-full [&_table]:text-sm [&_td]:border [&_td]:border-white/10 [&_td]:px-3 [&_td]:py-2 [&_th]:border [&_th]:border-white/10 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left"
+    >
+      <Content />
+    </div>
+    {
+      post.data.tags.length > 0 && (
+        <ul class="mt-10 flex flex-wrap gap-2 border-t border-white/8 pt-6">
+          {post.data.tags.map((tag) => (
+            <li class="rounded-full bg-ink-3 px-3 py-1 text-xs text-slate">#{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+  </article>
+</BaseLayout>

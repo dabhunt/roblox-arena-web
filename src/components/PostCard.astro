@@ -1,0 +1,37 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  pubDate: Date;
+  category: string;
+  tags?: string[];
+}
+
+const { href, title, description, pubDate, category, tags = [] } = Astro.props;
+const date = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+---
+
+<article class="group border-b border-white/8 py-5 first:pt-0 last:border-0">
+  <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wider text-slate">
+    <span class="rounded bg-ink-3 px-2 py-0.5 text-cyan">{category}</span>
+    <time datetime={pubDate.toISOString()}>{date}</time>
+  </div>
+  <h3 class="mt-2 font-display text-xl font-bold text-snow transition group-hover:text-cyan">
+    <a href={href} class="link-underline">{title}</a>
+  </h3>
+  <p class="mt-2 text-sm leading-relaxed text-slate">{description}</p>
+  {
+    tags.length > 0 && (
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {tags.slice(0, 4).map((tag) => (
+          <li class="text-xs text-fog/70">#{tag}</li>
+        ))}
+      </ul>
+    )
+  }
+</article>

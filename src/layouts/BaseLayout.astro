@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import NewTrending from '../components/NewTrending.astro';
+import { site } from '../lib/site';
+import { absoluteUrl, organizationJsonLd, websiteJsonLd, type JsonLd } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  jsonLd?: JsonLd;
+  showPromo?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = '/og-default.png',
+  jsonLd,
+  showPromo = true,
+} = Astro.props;
+
+const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
+const canonical = absoluteUrl(canonicalPath);
+const og = ogImage.startsWith('http') ? ogImage : absoluteUrl(ogImage);
+
+const defaultLd = [organizationJsonLd(), websiteJsonLd()];
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const allLd = [...defaultLd, ...ld];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:locale" content={site.locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    {
+      allLd.map((block) => (
+        <script type="application/ld+json" set:html={JSON.stringify(block)} />
+      ))
+    }
+  </head>
+  <body>
+    <SiteHeader />
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <main id="main" class="min-w-0">
+        <slot />
+      </main>
+      {
+        showPromo && (
+          <aside class="hidden lg:block lg:pt-2">
+            <div class="lg:sticky lg:top-20">
+              <NewTrending />
+            </div>
+          </aside>
+        )
+      }
+    </div>
+    {
+      showPromo && (
+        <div class="mx-auto max-w-6xl px-4 pb-4 sm:px-6 lg:hidden">
+          <NewTrending compact />
+        </div>
+      )
+    }
+    <SiteFooter />
+  </body>
+</html>

@@ -1,0 +1,39 @@
+name: Daily content
+
+on:
+  schedule:
+    # 14:00 UTC daily
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate daily post
+        run: node scripts/daily-content.mjs
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- src/content/blog; then
+            echo "No content changes."
+            exit 0
+          fi
+          git config user.name "roblox-arena-bot"
+          git config user.email "bot@robloxarena.com"
+          git add src/content/blog
+          git commit -m "content: daily post $(date -u +%F)"
+          git push
