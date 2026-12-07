@@ -5,9 +5,10 @@ import { rps, rpsPlayUrl } from '../lib/site';
 
 interface Props {
   compact?: boolean;
+  headingId?: string;
 }
 
-const { compact = false } = Astro.props;
+const { compact = false, headingId = 'new-trending-heading' } = Astro.props;
 const href = rpsPlayUrl('new_trending');
 ---
 
@@ -16,12 +17,12 @@ const href = rpsPlayUrl('new_trending');
     'group relative overflow-hidden rounded-2xl border border-cyan/20 bg-ink-3/80 shadow-[0_0_0_1px_rgb(46_230_214_/_0.05)] backdrop-blur-sm',
     compact ? 'p-3' : 'p-4',
   ]}
-  aria-labelledby="new-trending-heading"
+  aria-labelledby={headingId}
 >
   <div class="pointer-events-none absolute inset-0 opacity-40 arena-grid"></div>
   <div class="relative">
     <p
-      id="new-trending-heading"
+      id={headingId}
       class="font-display text-[0.7rem] font-bold uppercase tracking-[0.2em] text-amber"
     >
       New &amp; Trending

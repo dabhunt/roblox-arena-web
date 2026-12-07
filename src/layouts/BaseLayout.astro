@@ -19,7 +19,7 @@ const {
   title,
   description = site.description,
   canonicalPath = Astro.url.pathname,
-  ogImage = '/og-default.png',
+  ogImage = '/og-default.jpg',
   jsonLd,
   showPromo = true,
 } = Astro.props;
@@ -76,7 +76,7 @@ const allLd = [...defaultLd, ...ld];
         showPromo && (
           <aside class="hidden lg:block lg:pt-2">
             <div class="lg:sticky lg:top-20">
-              <NewTrending />
+              <NewTrending headingId="new-trending-desktop" />
             </div>
           </aside>
         )
@@ -85,7 +85,7 @@ const allLd = [...defaultLd, ...ld];
     {
       showPromo && (
         <div class="mx-auto max-w-6xl px-4 pb-4 sm:px-6 lg:hidden">
-          <NewTrending compact />
+          <NewTrending compact headingId="new-trending-mobile" />
         </div>
       )
     }
