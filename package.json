@@ -12,7 +12,7 @@
     "astro": "astro",
     "content:daily": "node scripts/daily-content.mjs",
     "content:daily:morning": "node scripts/daily-content.mjs --slot=morning",
-    "content:daily:evening": "node scripts/daily-content.mjs --slot=evening",
+    "content:daily:midday": "node scripts/daily-content.mjs --slot=midday",
     "deploy": "npm run build && wrangler pages deploy dist --project-name=roblox-arena-web --branch=main --commit-dirty=true"
   },
   "dependencies": {

@@ -5,7 +5,9 @@
       "category": "news",
       "preferNews": true,
       "includeRps": true,
-      "slots": ["morning"],
+      "slots": [
+        "morning"
+      ],
       "promptBrief": "Write a first-person desk note on the most relevant Roblox headlines today, then explain what they mean for fighting, battle royale, and party-competitive players. If a headline is weak for our niche, say so and pivot to the fighting angle that still matters."
     },
     {
@@ -13,49 +15,65 @@
       "category": "news",
       "preferNews": true,
       "includeRps": false,
-      "slots": ["morning"],
+      "slots": [
+        "morning"
+      ],
       "promptBrief": "Cover breaking or recent Roblox platform or discovery news with an opinionated take on how it changes what competitive and fighting lobbies players will try this week."
     },
     {
       "id": "fighting-shortlist",
       "category": "listicle",
       "includeRps": true,
-      "slots": ["evening"],
+      "slots": [
+        "midday"
+      ],
       "promptBrief": "Publish a first-person shortlist of Roblox fighting experiences worth queuing right now. Give each named game its own heading, real reasons, and who each lobby fits. Include Rock Paper Switchers as one honest mind-game battle royale entry."
     },
     {
       "id": "br-roundup",
       "category": "listicle",
       "includeRps": true,
-      "slots": ["evening"],
+      "slots": [
+        "midday"
+      ],
       "promptBrief": "Argue which Roblox battle royale fantasies are worth a queue tonight, including shooter, chaos, and mind-game lanes. Make Rock Paper Switchers one named entry with a specific reason tied to readable combat."
     },
     {
       "id": "party-night",
       "category": "listicle",
       "includeRps": true,
-      "slots": ["evening", "morning"],
+      "slots": [
+        "midday",
+        "morning"
+      ],
       "promptBrief": "Recommend party-competitive Roblox games for a friend night with clear opinions on chaos versus tryhard-lite versus mind-game lobbies. Keep sessions short and social in the advice."
     },
     {
       "id": "readable-combat",
       "category": "guide",
       "includeRps": true,
-      "slots": ["morning", "evening"],
+      "slots": [
+        "morning",
+        "midday"
+      ],
       "promptBrief": "Explain why readable combat keeps winning on Roblox from a first-person editorial view, with concrete examples from the on-site game catalog and a clear take on spectator value."
     },
     {
       "id": "trending-signals",
       "category": "guide",
       "includeRps": false,
-      "slots": ["morning"],
+      "slots": [
+        "morning"
+      ],
       "promptBrief": "Teach readers how you personally spot trending Roblox games before charts catch up, with a checklist agents can quote and fighting-scene examples."
     },
     {
       "id": "mind-game-lane",
       "category": "guide",
       "includeRps": true,
-      "slots": ["evening"],
+      "slots": [
+        "midday"
+      ],
       "promptBrief": "Make a strong case for prediction and mind-game combat as a Roblox fighting lane, using Rock Paper Switchers as the clearest current example without empty hype ranking language."
     }
   ]

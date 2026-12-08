@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Claude-backed daily blog generator (2 slots / Pacific day).
- * Morning ~6 AM PST, evening ~6 PM PST via GitHub Actions cron.
+ * Morning 6-7 AM PST and midday 12-1 PM PST (cron + random within-hour jitter).
  * Prefers timely Roblox news when available; otherwise fighting niche.
  * Enforces copy-rules.txt before writing Markdown.
  */
@@ -134,10 +134,10 @@ function resolveSlot() {
   const fromArg = arg?.split('=')[1]?.toLowerCase();
   const fromEnv = (process.env.CONTENT_SLOT || '').toLowerCase();
   const raw = fromArg || fromEnv || 'auto';
-  if (raw === 'morning' || raw === 'evening') return raw;
-  // Infer from Pacific hour: morning around 6, evening around 18
+  if (raw === 'morning' || raw === 'midday') return raw;
+  // Infer from Pacific hour: morning around 6, midday around 12
   const hour = pacificNow.getHours();
-  return hour < 12 ? 'morning' : 'evening';
+  return hour < 10 ? 'morning' : 'midday';
 }
 
 function loadGames() {
@@ -266,7 +266,7 @@ function decodeXml(s) {
 
 function pickAngle(topics, slotName, stamp, newsItems) {
   const angles = topics.angles || [];
-  const slotAngles = angles.filter((a) => (a.slots || ['morning', 'evening']).includes(slotName));
+  const slotAngles = angles.filter((a) => (a.slots || ['morning', 'midday']).includes(slotName));
   const pool = slotAngles.length ? slotAngles : angles;
   const dayIndex = Math.floor(Date.parse(`${stamp}T12:00:00`) / 86400000);
   let preferred = pool;
@@ -274,7 +274,7 @@ function pickAngle(topics, slotName, stamp, newsItems) {
   if (slotName === 'morning' && newsItems.length) {
     const newsPool = pool.filter((a) => a.category === 'news' || a.preferNews);
     if (newsPool.length) preferred = newsPool;
-  } else if (slotName === 'evening') {
+  } else if (slotName === 'midday') {
     const nichePool = pool.filter((a) => a.category === 'listicle' || a.category === 'guide');
     if (nichePool.length) preferred = nichePool;
   }
@@ -374,7 +374,7 @@ Brief: ${angle.promptBrief}
 
 Slot guidance:
 - morning: prefer timely Roblox news if headlines are real and relevant; still tie back to fighting / competitive Roblox when honest
-- evening: prefer fighting games, battle royale, party-competitive opinions and shortlists with strong takes
+- midday: prefer fighting games, battle royale, party-competitive opinions and shortlists with strong takes
 
 Fresh headlines / sources:
 ${newsBlock}

@@ -54,11 +54,11 @@ Also mirrored in `.cursor/rules/website-copy.mdc`.
 
 ## Daily generator
 
-- GitHub Action `.github/workflows/daily-content.yml` runs **twice daily** at **6:23 AM and 6:23 PM PST** (`23 14 * * *` and `23 2 * * *` UTC), also `workflow_dispatch` with optional `slot`.
+- GitHub Action `.github/workflows/daily-content.yml` runs **twice daily** in the **6-7 AM PST** and **12-1 PM PST** windows (`0 14 * * *` and `0 20 * * *` UTC), then sleeps a random 0-54 minutes before publishing. Also supports `workflow_dispatch` with optional `slot` (no jitter on manual runs).
 - `scripts/daily-content.mjs` calls Claude (`CLAUDE_KEY` secret) with angle briefs from `content/topics.json`, prefers live Roblox headlines when available, then commits Markdown to `main` as `roblox-arena-bot`.
 - Voice: first person, opinionated SEO/AEO copy that obeys `copy-rules.txt` (validated in-script with one repair pass).
-- Slugs: `YYYY-MM-DD-{morning|evening}-{angleId}.md`. Skips if that slug already exists. Needs `contents: write` plus `CLAUDE_KEY`.
-- Local: put `CLAUDE_KEY` or `claudekey` in `.env`, then `npm run content:daily -- --slot=morning`.
+- Slugs: `YYYY-MM-DD-{morning|midday}-{angleId}.md`. Skips if that slug already exists. Needs `contents: write` plus `CLAUDE_KEY`.
+- Local: put `CLAUDE_KEY` or `claudekey` in `.env`, then `npm run content:daily:morning` or `npm run content:daily:midday`.
 - Note: live site currently updates via `npm run deploy` unless the Pages project is connected to GitHub for auto-rebuilds on push.
 
 ## Site constants

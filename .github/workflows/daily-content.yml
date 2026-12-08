@@ -2,21 +2,21 @@ name: Daily content
 
 on:
   schedule:
-    # 6:23 AM Pacific Standard Time (UTC-8) → 14:23 UTC
-    - cron: '23 14 * * *'
-    # 6:23 PM Pacific Standard Time (UTC-8) → 02:23 UTC
-    - cron: '23 2 * * *'
+    # 6:00 AM PST window (UTC-8) → jitter 0-54 min inside 6-7 AM PST
+    - cron: '0 14 * * *'
+    # 12:00 PM PST window (UTC-8) → jitter 0-54 min inside 12-1 PM PST
+    - cron: '0 20 * * *'
   workflow_dispatch:
     inputs:
       slot:
-        description: 'Slot to publish (morning, evening, or auto)'
+        description: 'Slot to publish (morning, midday, or auto)'
         required: false
         default: auto
         type: choice
         options:
           - auto
           - morning
-          - evening
+          - midday
 
 permissions:
   contents: write
@@ -48,16 +48,24 @@ jobs:
             echo "value=$INPUT" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # cron 14:23 UTC = morning PST; cron 02:23 UTC = evening PST
+          # cron 14:00 UTC = morning PST; cron 20:00 UTC = midday PST
           HOUR=$(date -u +%H)
           if [ "$HOUR" = "14" ]; then
             echo "value=morning" >> "$GITHUB_OUTPUT"
-          elif [ "$HOUR" = "02" ]; then
-            echo "value=evening" >> "$GITHUB_OUTPUT"
+          elif [ "$HOUR" = "20" ]; then
+            echo "value=midday" >> "$GITHUB_OUTPUT"
           else
-            # workflow_dispatch without explicit slot: infer from Pacific hour
+            # workflow_dispatch without explicit slot: infer in the Node script
             echo "value=auto" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Randomize publish time within the hour
+        if: github.event_name == 'schedule'
+        run: |
+          # Pick a minute in 0-54 so generation + commit still finish before the hour ends
+          DELAY_MIN=$((RANDOM % 55))
+          echo "Slot=${{ steps.slot.outputs.value }}; sleeping ${DELAY_MIN}m for within-hour jitter"
+          sleep $((DELAY_MIN * 60))
 
       - name: Generate daily post
         env:
