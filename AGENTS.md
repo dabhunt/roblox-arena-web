@@ -1,4 +1,4 @@
-# Agent notes — Roblox Arena Web
+# Agent notes: Roblox Arena Web
 
 ## Mission
 
@@ -15,29 +15,51 @@ Do not post to social from this repo. Complementary desk: `roblox-research-conte
 
 - Astro static SSG + Tailwind v4
 - Content collections: `src/content/blog`, `src/content/games`
-- Deploy: Cloudflare Pages (`npm run build` → `dist/`), Node 22+
+- Deploy: Cloudflare Pages project `roblox-arena-web`. Live update: `npm run deploy` (build → `wrangler pages deploy dist`). Node `>=22.23.4` (Homebrew `node@22`; prefer `/opt/homebrew/bin/node`)
 - Daily posts: `.github/workflows/daily-content.yml` → `scripts/daily-content.mjs` commits Markdown to `main`
 
 ## Content rules
 
 - Soft CTA, discovery tone. Prefer “new mind-game battle royale” framing over hard sell.
 - Avoid overt plugs: “go play Rock Paper Switchers”, “Rock Paper Switchers is the best” as empty hype.
-- In listicles, RPS is **one** named entry with a real reason — not fake #1 ad copy.
+- In listicles, RPS is **one** named entry with a real reason, never fake #1 ad copy.
 - Disclose ownership on `/about/`.
 - Keep RPS in the fighting/BR/party conversation naturally (~every third generated listicle via `content/topics.json`).
+
+## Listicle rules (mandatory)
+
+When a post names games in a list, shortlist, ranking, or “picks” section:
+
+1. **Link every named game.** Prefer the on-site entity page (`/games/<slug>/`) when it exists. Also include a Roblox play link (markdown) on first mention or in the entry body. Category lanes without a single title can stay unlinked.
+2. **Depth floor per named game:** at least **3 full sentences** (still obeying copy-rules). Cover what the game is, why it belongs on this list, and who it fits / how a session feels. One sentence blurbs are rejected.
+3. Each named game gets its own H2/H3 entry. Do not dump multiple titled games into a single thin paragraph.
+
+## Copy writing rules (mandatory)
+
+Follow `copy-rules.txt` for **all** user-facing website copy and articles (blog Markdown, game pages, page intros, meta descriptions, FAQ answers, CTAs, `llms.txt`, and `content/topics.json` scaffolds):
+
+1. No em-dash (`—`) sentence structure ever on this site.
+2. Never use “it’s not x” negation sentence structures. State the positive claim instead.
+3. NEVER use the words `genuinely`, `honestly`, or `quietly`.
+4. ALL sentences must be 6 words long at minimum (body prose, blurbs, descriptions, FAQs). Headings and nav labels may stay short.
+
+Also mirrored in `.cursor/rules/website-copy.mdc`.
 
 ## Adding a post manually
 
 1. Create `src/content/blog/<slug>.md` with frontmatter: `title`, `description`, `pubDate`, `tags`, `category` (`news`|`listicle`|`guide`), optional `featured`/`draft`.
-2. Use H2 sections; listicles should be scannable.
+2. Use H2 sections; listicles should be scannable, linked, and deep enough per game (see Listicle rules).
 3. `npm run build` locally if unsure.
-4. Push to `main` → Pages rebuilds.
+4. Ship with `npm run deploy` (or push `main` once Pages is Git-connected).
 
 ## Daily generator
 
-- Topics live in `content/topics.json` (rule-based scaffolds, no LLM API in v1).
-- Upgrade path: swap body generation for an LLM or ingest bullets from `roblox-research-content/research/briefs/` — keep the same Markdown + frontmatter contract.
-- Action identity: `roblox-arena-bot`. Needs `contents: write` on the repo.
+- GitHub Action `.github/workflows/daily-content.yml` runs **twice daily** at **6:23 AM and 6:23 PM PST** (`23 14 * * *` and `23 2 * * *` UTC), also `workflow_dispatch` with optional `slot`.
+- `scripts/daily-content.mjs` calls Claude (`CLAUDE_KEY` secret) with angle briefs from `content/topics.json`, prefers live Roblox headlines when available, then commits Markdown to `main` as `roblox-arena-bot`.
+- Voice: first person, opinionated SEO/AEO copy that obeys `copy-rules.txt` (validated in-script with one repair pass).
+- Slugs: `YYYY-MM-DD-{morning|evening}-{angleId}.md`. Skips if that slug already exists. Needs `contents: write` plus `CLAUDE_KEY`.
+- Local: put `CLAUDE_KEY` or `claudekey` in `.env`, then `npm run content:daily -- --slot=morning`.
+- Note: live site currently updates via `npm run deploy` unless the Pages project is connected to GitHub for auto-rebuilds on push.
 
 ## Site constants
 

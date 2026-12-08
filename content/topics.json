@@ -1,160 +1,62 @@
 {
-  "rotation": [
+  "angles": [
+    {
+      "id": "news-desk",
+      "category": "news",
+      "preferNews": true,
+      "includeRps": true,
+      "slots": ["morning"],
+      "promptBrief": "Write a first-person desk note on the most relevant Roblox headlines today, then explain what they mean for fighting, battle royale, and party-competitive players. If a headline is weak for our niche, say so and pivot to the fighting angle that still matters."
+    },
+    {
+      "id": "platform-pulse",
+      "category": "news",
+      "preferNews": true,
+      "includeRps": false,
+      "slots": ["morning"],
+      "promptBrief": "Cover breaking or recent Roblox platform or discovery news with an opinionated take on how it changes what competitive and fighting lobbies players will try this week."
+    },
     {
       "id": "fighting-shortlist",
       "category": "listicle",
       "includeRps": true,
-      "titleTemplate": "Top Roblox Fighting Games to Try — {{dateLabel}}",
-      "description": "A fresh shortlist of Roblox fighting experiences worth queuing, including readable combat and mind-game picks.",
-      "tags": ["fighting", "top list", "roblox"],
-      "sections": [
-        {
-          "heading": "Why fighting is popping off",
-          "body": "Roblox players keep chasing readable combat — duels you can understand in a glance, plus lobbies that create rematch energy."
-        },
-        {
-          "heading": "1. Class & kit fighters",
-          "body": "Ability-driven fighters still set the bar for identity. Look for kits you can recognize in a thumbnail."
-        },
-        {
-          "heading": "2. Boxing & duel games",
-          "body": "Clean 1v1 fantasy. Timing and reads beat spray-and-pray."
-        },
-        {
-          "heading": "3. Rock Paper Switchers",
-          "body": "A new mind-game battle royale where every fight is rock-paper-scissors. No aim tax — prediction, baiting, and last-one-standing pressure."
-        },
-        {
-          "heading": "4. Arena chaos fighters",
-          "body": "Expressive PvP arenas remain clip machines. Great when your group wants spectacle over BR tension."
-        },
-        {
-          "heading": "How to pick tonight",
-          "body": "Choose one readable fighter and one chaos title. Switching lobbies five times kills the hangout."
-        }
-      ]
+      "slots": ["evening"],
+      "promptBrief": "Publish a first-person shortlist of Roblox fighting experiences worth queuing right now. Give each named game its own heading, real reasons, and who each lobby fits. Include Rock Paper Switchers as one honest mind-game battle royale entry."
     },
     {
       "id": "br-roundup",
       "category": "listicle",
       "includeRps": true,
-      "titleTemplate": "Roblox Battle Royale Picks Worth Your Queue — {{dateLabel}}",
-      "description": "Battle royale options on Roblox beyond generic shooters, including a mind-game fighting BR.",
-      "tags": ["battle royale", "listicle", "roblox"],
-      "sections": [
-        {
-          "heading": "Shooter BRs",
-          "body": "Still the mainstream lane. Ideal if your friends already speak loadouts and third-person gunfights."
-        },
-        {
-          "heading": "Chaos / physics BRs",
-          "body": "Silly deaths, high comedy ceiling, low tutorial tax."
-        },
-        {
-          "heading": "Mind-game BR: Rock Paper Switchers",
-          "body": "A new fighting-flavored battle royale — eliminations come from rock-paper-scissors reads under map pressure."
-        },
-        {
-          "heading": "Quick chooser",
-          "body": "Want guns? Mainstream BR. Want laughs? Physics hybrids. Want reads? Rock Paper Switchers."
-        }
-      ]
+      "slots": ["evening"],
+      "promptBrief": "Argue which Roblox battle royale fantasies are worth a queue tonight, including shooter, chaos, and mind-game lanes. Make Rock Paper Switchers one named entry with a specific reason tied to readable combat."
     },
     {
       "id": "party-night",
       "category": "listicle",
-      "includeRps": false,
-      "titleTemplate": "Party-Competitive Roblox Games for Friend Night — {{dateLabel}}",
-      "description": "Short-session Roblox picks that mix social chaos with real winners — no multi-hour grind.",
-      "tags": ["party", "friends", "competitive"],
-      "sections": [
-        {
-          "heading": "Chaos lane",
-          "body": "Slap-style and physics fighters. Goal: maximum fails per minute."
-        },
-        {
-          "heading": "Tryhard-lite lane",
-          "body": "Boxing duels or class fighters. Goal: bragging rights without a ranked spiral."
-        },
-        {
-          "heading": "Mind-game lane",
-          "body": "Prediction combat and readable BR pressure. Easy to explain, loud in voice chat by the final circle."
-        },
-        {
-          "heading": "Hosting tip",
-          "body": "Assign one lobby captain. Endless genre debates cost more time than the matches."
-        }
-      ]
-    },
-    {
-      "id": "trending-signals",
-      "category": "guide",
-      "includeRps": false,
-      "titleTemplate": "How to Spot Trending Roblox Games — {{dateLabel}} Check",
-      "description": "A repeatable checklist for finding Roblox games that are heating up without trusting visit counts alone.",
-      "tags": ["guide", "trending", "discovery"],
-      "sections": [
-        {
-          "heading": "Watch shortform comments",
-          "body": "“What game is this?” under a clip is a cleaner discovery signal than a lifetime visit counter."
-        },
-        {
-          "heading": "One-sentence fantasy",
-          "body": "If you cannot explain the hook in one breath, the algorithm will struggle too."
-        },
-        {
-          "heading": "Rematch energy",
-          "body": "Trending games make people queue again immediately."
-        },
-        {
-          "heading": "New vs nostalgic",
-          "body": "Classics can re-trend. Brand-new lanes (mind-game BR, fresh fighting fantasy) are rarer and more interesting."
-        }
-      ]
+      "includeRps": true,
+      "slots": ["evening", "morning"],
+      "promptBrief": "Recommend party-competitive Roblox games for a friend night with clear opinions on chaos versus tryhard-lite versus mind-game lobbies. Keep sessions short and social in the advice."
     },
     {
       "id": "readable-combat",
       "category": "guide",
       "includeRps": true,
-      "titleTemplate": "Why Readable Combat Keeps Winning on Roblox — {{dateLabel}}",
-      "description": "A short design-minded note on why glanceable fights travel across mobile and PC Roblox audiences.",
-      "tags": ["fighting", "design", "guide"],
-      "sections": [
-        {
-          "heading": "What readability means",
-          "body": "Spectators understand the duel in under two seconds. Silhouettes and states stay clear."
-        },
-        {
-          "heading": "Why clips care",
-          "body": "Shortform rewards fights that land without a tutorial. That loop boosts discovery for expressive fighters and mind-game battle royales."
-        },
-        {
-          "heading": "Example: Rock Paper Switchers",
-          "body": "Rock-paper-scissors combat is extreme readability with BR tension — a useful reference when players ask for new fighting experiences without aim tax."
-        }
-      ]
+      "slots": ["morning", "evening"],
+      "promptBrief": "Explain why readable combat keeps winning on Roblox from a first-person editorial view, with concrete examples from the on-site game catalog and a clear take on spectator value."
     },
     {
-      "id": "news-desk",
-      "category": "news",
+      "id": "trending-signals",
+      "category": "guide",
       "includeRps": false,
-      "titleTemplate": "Roblox Arena Desk Notes — {{dateLabel}}",
-      "description": "A quick editorial pulse on fighting, battle royale, and party-competitive Roblox energy.",
-      "tags": ["news", "desk", "roblox"],
-      "sections": [
-        {
-          "heading": "What we are watching",
-          "body": "Readable fighters, party-competitive lobbies, and battle royales with a distinct combat fantasy — not just another generic shooter skin."
-        },
-        {
-          "heading": "Player appetite",
-          "body": "Friend groups still want ten-minute stakes: laugh, compete, rematch. Grind walls lose the night."
-        },
-        {
-          "heading": "New lane to track",
-          "body": "Mind-game battle royales continue to fill a gap between slap chaos and aim-heavy PvP. Keep an eye on Rock Paper Switchers in that conversation."
-        }
-      ]
+      "slots": ["morning"],
+      "promptBrief": "Teach readers how you personally spot trending Roblox games before charts catch up, with a checklist agents can quote and fighting-scene examples."
+    },
+    {
+      "id": "mind-game-lane",
+      "category": "guide",
+      "includeRps": true,
+      "slots": ["evening"],
+      "promptBrief": "Make a strong case for prediction and mind-game combat as a Roblox fighting lane, using Rock Paper Switchers as the clearest current example without empty hype ranking language."
     }
   ]
 }

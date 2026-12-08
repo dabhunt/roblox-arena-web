@@ -2,11 +2,21 @@ name: Daily content
 
 on:
   schedule:
-    # Primary: 14:23 UTC daily (off :00 to avoid Actions schedule delays)
+    # 6:23 AM Pacific Standard Time (UTC-8) → 14:23 UTC
     - cron: '23 14 * * *'
-    # Same-day retry if the primary slot was skipped by GitHub
-    - cron: '23 22 * * *'
+    # 6:23 PM Pacific Standard Time (UTC-8) → 02:23 UTC
+    - cron: '23 2 * * *'
   workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Slot to publish (morning, evening, or auto)'
+        required: false
+        default: auto
+        type: choice
+        options:
+          - auto
+          - morning
+          - evening
 
 permissions:
   contents: write
@@ -23,7 +33,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          # Explicit token so the bot commit can push back to main
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Node
@@ -31,8 +40,30 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Resolve slot
+        id: slot
+        run: |
+          INPUT="${{ github.event.inputs.slot }}"
+          if [ -n "$INPUT" ] && [ "$INPUT" != "auto" ]; then
+            echo "value=$INPUT" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # cron 14:23 UTC = morning PST; cron 02:23 UTC = evening PST
+          HOUR=$(date -u +%H)
+          if [ "$HOUR" = "14" ]; then
+            echo "value=morning" >> "$GITHUB_OUTPUT"
+          elif [ "$HOUR" = "02" ]; then
+            echo "value=evening" >> "$GITHUB_OUTPUT"
+          else
+            # workflow_dispatch without explicit slot: infer from Pacific hour
+            echo "value=auto" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Generate daily post
-        run: node scripts/daily-content.mjs
+        env:
+          CLAUDE_KEY: ${{ secrets.CLAUDE_KEY }}
+          CONTENT_SLOT: ${{ steps.slot.outputs.value }}
+        run: node scripts/daily-content.mjs --slot=${{ steps.slot.outputs.value }}
 
       - name: Commit and push if changed
         run: |
@@ -44,5 +75,5 @@ jobs:
           git config user.name "roblox-arena-bot"
           git config user.email "bot@robloxarena.com"
           git add src/content/blog
-          git commit -m "content: daily post $(date -u +%F)"
+          git commit -m "content: daily post $(date -u +%F) (${{ steps.slot.outputs.value }})"
           git push origin HEAD:main
