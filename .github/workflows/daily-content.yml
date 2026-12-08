@@ -36,7 +36,8 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          if git diff --quiet -- src/content/blog; then
+          # git diff misses new untracked files; status --porcelain covers both
+          if [ -z "$(git status --porcelain -- src/content/blog)" ]; then
             echo "No content changes."
             exit 0
           fi
