@@ -2,10 +2,10 @@ name: Daily content
 
 on:
   schedule:
-    # 6:00 AM PST window (UTC-8) → jitter 0-54 min inside 6-7 AM PST
-    - cron: '0 14 * * *'
-    # 12:00 PM PST window (UTC-8) → jitter 0-54 min inside 12-1 PM PST
-    - cron: '0 20 * * *'
+    # Start of 6 AM PST hour (UTC-8); jitter below lands inside 6-7 AM
+    - cron: '7 14 * * *'
+    # Start of 12 PM PST hour (UTC-8); jitter below lands inside 12-1 PM
+    - cron: '7 20 * * *'
   workflow_dispatch:
     inputs:
       slot:
@@ -48,22 +48,21 @@ jobs:
             echo "value=$INPUT" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # cron 14:00 UTC = morning PST; cron 20:00 UTC = midday PST
+          # cron ~14:xx UTC = morning PST; cron ~20:xx UTC = midday PST
           HOUR=$(date -u +%H)
           if [ "$HOUR" = "14" ]; then
             echo "value=morning" >> "$GITHUB_OUTPUT"
           elif [ "$HOUR" = "20" ]; then
             echo "value=midday" >> "$GITHUB_OUTPUT"
           else
-            # workflow_dispatch without explicit slot: infer in the Node script
             echo "value=auto" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Randomize publish time within the hour
         if: github.event_name == 'schedule'
         run: |
-          # Pick a minute in 0-54 so generation + commit still finish before the hour ends
-          DELAY_MIN=$((RANDOM % 55))
+          # 0-45 minutes so we still finish inside the Pacific hour window
+          DELAY_MIN=$((RANDOM % 46))
           echo "Slot=${{ steps.slot.outputs.value }}; sleeping ${DELAY_MIN}m for within-hour jitter"
           sleep $((DELAY_MIN * 60))
 
@@ -74,14 +73,32 @@ jobs:
         run: node scripts/daily-content.mjs --slot=${{ steps.slot.outputs.value }}
 
       - name: Commit and push if changed
+        id: content
         run: |
-          # git diff misses new untracked files; status --porcelain covers both
           if [ -z "$(git status --porcelain -- src/content/blog)" ]; then
             echo "No content changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "roblox-arena-bot"
           git config user.email "bot@robloxarena.com"
           git add src/content/blog
           git commit -m "content: daily post $(date -u +%F) (${{ steps.slot.outputs.value }})"
+          # Rebase onto latest main in case a sibling slot pushed first
+          git pull --rebase origin main
           git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.content.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secrets missing. Content was pushed to git but the live site was not deployed. Add those secrets or connect the Pages project to GitHub."
+            exit 0
+          fi
+          npm ci
+          npm run build
+          npx wrangler pages deploy dist --project-name=roblox-arena-web --branch=main --commit-dirty=true
