@@ -31,15 +31,18 @@ public/llms.txt       Agent / AEO summary
 
 ## Deploy to Cloudflare Pages
 
-1. Push this repo to GitHub.
-2. Cloudflare dashboard → **Workers & Pages** → **Create** → Connect Git → select `roblox-arena-web`.
-3. Build settings:
-   - Framework preset: Astro (or None)
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Node version: `22` (Environment variable `NODE_VERSION=22` if needed)
-4. Save and deploy. Confirm `*.pages.dev` works.
-5. Add custom domains (after DNS cutover below): `robloxarena.com` and `www.robloxarena.com` (prefer apex as primary; redirect www → apex).
+Project: `roblox-arena-web` (direct upload). Live update command:
+
+```bash
+npm run deploy
+```
+
+That runs `npm run build` then `wrangler pages deploy dist --project-name=roblox-arena-web`. Same action is in VS Code / Cursor **Run and Debug** as **Deploy to Cloudflare Pages**.
+
+- Production URL: https://roblox-arena-web.pages.dev/
+- Custom domains (dashboard → project → **Custom domains**): `robloxarena.com`, `www.robloxarena.com`
+
+Optional Git-connected rebuilds: push `main` after connecting the GitHub repo in the Cloudflare Pages project settings.
 
 ## Namecheap → Cloudflare (first-time)
 
@@ -80,17 +83,21 @@ Domain stays registered at **Namecheap**; DNS moves to **Cloudflare**.
 
 ## Daily auto-publish
 
-GitHub Action `.github/workflows/daily-content.yml` runs at **14:00 UTC**, generates one post from `content/topics.json`, and commits to `main` (Pages rebuilds). You can also run **workflow_dispatch** from the Actions tab.
+GitHub Action `.github/workflows/daily-content.yml` runs at **14:00 UTC** (6:00 AM Pacific), generates one post from `content/topics.json`, and commits to `main`. You can also run **workflow_dispatch** from the Actions tab. Live site updates on `npm run deploy` until the Pages project is Git-connected for auto-rebuilds.
 
 Ensure the repo allows GitHub Actions to write contents (default `GITHUB_TOKEN` permissions are set in the workflow).
 
 ## AEO / SEO notes
 
-- JSON-LD on articles, games (`VideoGame`), RPS FAQ, listicle `ItemList`
+- JSON-LD on articles, games (`VideoGame`), FAQ, breadcrumbs, listicle `ItemList`
+- Related posts / guides for internal linking
+- Pillar guide: `/blog/ultimate-guide-to-roblox-fighting-games/`
 - `public/llms.txt` + `public/.well-known/llms.txt` for agents
 - Soft disclosure on `/about/`
+- Optional build-time env: `PUBLIC_GA_MEASUREMENT_ID`, `PUBLIC_GSC_VERIFICATION` (see `.env.example`)
+- Submit `https://robloxarena.com/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools
 
 ## Related
 
 - Game source: `rock-paper-switchers` (Studio placeId `78680907788584`)
-- Shortform desk: `roblox-research-content`
+- Shortform video repo: `roblox-research-content`

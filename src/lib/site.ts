@@ -3,7 +3,7 @@ export const site = {
   domain: 'robloxarena.com',
   url: 'https://robloxarena.com',
   description:
-    'Top Roblox games, fighting & battle royale news, and daily listicles — plus New & Trending picks.',
+    'Best Roblox fighting games, battle royale lists, and party-competitive picks, with daily guides on what is worth queuing next.',
   locale: 'en_US',
   twitter: '',
 } as const;
@@ -15,7 +15,7 @@ export const rps = {
   slug: 'rock-paper-switchers',
   robloxUrl: 'https://www.roblox.com/games/78680907788584/Rock-Paper-Switchers',
   shortBlurb:
-    'A mind-game battle royale where every fight is rock, paper, scissors — no aim tax, pure reads.',
+    'A mind-game battle royale where every fight is rock, paper, scissors with pure reads and zero aim tax.',
   genres: ['Fighting', 'Battle Royale', 'Party', 'Competitive'] as const,
   status: 'new' as const,
 };

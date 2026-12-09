@@ -11,6 +11,7 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
   jsonLd?: JsonLd;
   showPromo?: boolean;
 }
@@ -20,6 +21,7 @@ const {
   description = site.description,
   canonicalPath = Astro.url.pathname,
   ogImage = '/og-default.jpg',
+  ogType = 'website',
   jsonLd,
   showPromo = true,
 } = Astro.props;
@@ -31,6 +33,9 @@ const og = ogImage.startsWith('http') ? ogImage : absoluteUrl(ogImage);
 const defaultLd = [organizationJsonLd(), websiteJsonLd()];
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const allLd = [...defaultLd, ...ld];
+
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
+const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
 ---
 
 <!doctype html>
@@ -39,10 +44,13 @@ const allLd = [...defaultLd, ...ld];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0a0c10" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta property="og:type" content="website" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} RSS`} href="/rss.xml" />
+    {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -64,6 +72,21 @@ const allLd = [...defaultLd, ...ld];
       allLd.map((block) => (
         <script type="application/ld+json" set:html={JSON.stringify(block)} />
       ))
+    }
+    {
+      gaId && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+          <script is:inline define:vars={{ gaId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', gaId);
+          </script>
+        </>
+      )
     }
   </head>
   <body>

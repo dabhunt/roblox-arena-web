@@ -1,6 +1,6 @@
 ---
 title: "Why Readable Combat Wins on Roblox"
-description: "Roblox’s biggest competitive hits share one trait — you can understand the fight at a glance. Here’s why that matters."
+description: "Roblox’s biggest competitive hits share one trait: you can understand the fight at a glance. Here is why that matters."
 pubDate: 2026-12-01
 tags:
   - fighting
@@ -18,11 +18,11 @@ Roblox players range from brand-new mobile users to sweaty PC veterans. The comp
 - Forms, weapons, or states have clear silhouettes
 - A spectator understands the duel in under two seconds
 
-Rock-paper-scissors combat is extreme readability. Boxing telegraphs are readable. Opaque ability mush is not.
+Rock-paper-scissors combat is extreme readability. Boxing telegraphs stay readable in every duel. Opaque ability mush loses that clarity fast.
 
 ## Why algorithms care
 
-Shortform clips of readable fights perform because the joke or clutch lands without a tutorial. That feedback loop pushes discovery for games like expressive fighters — and for newer mind-game battle royales.
+Shortform clips of readable fights perform because the joke or clutch lands without a tutorial. That feedback loop pushes discovery for games like expressive fighters and newer mind-game battle royales such as [Rock Paper Switchers](/games/rock-paper-switchers/).
 
 ## Design takeaway for players
 

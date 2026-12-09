@@ -1,6 +1,7 @@
 ---
 name: Combat Initiation
 description: "A chaotic Roblox arena fighter known for expressive combat and high-energy PvP sessions."
+robloxUrl: https://www.roblox.com/games/13559635034/Combat-Initiation
 genre:
   - Fighting
   - Arena
@@ -16,4 +17,4 @@ featured: false
 order: 20
 ---
 
-Combat Initiation is a frequent reference point when players talk about expressive Roblox fighting. It is not a battle royale — it is arena energy — but it sits in the same “competitive chaos” conversation as newer mind-game fighters.
+Combat Initiation is a frequent reference point when players talk about expressive Roblox fighting. It brings arena energy into the same “competitive chaos” conversation as newer mind-game fighters.

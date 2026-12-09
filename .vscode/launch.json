@@ -5,7 +5,21 @@
       "command": "./node_modules/.bin/astro dev",
       "name": "Development server",
       "request": "launch",
-      "type": "node-terminal"
+      "type": "node-terminal",
+      "runtimeExecutable": "/opt/homebrew/bin/node",
+      "env": {
+        "PATH": "/opt/homebrew/bin:/opt/homebrew/sbin:${env:PATH}"
+      }
+    },
+    {
+      "command": "npm run deploy",
+      "name": "Deploy to Cloudflare Pages",
+      "request": "launch",
+      "type": "node-terminal",
+      "runtimeExecutable": "/opt/homebrew/bin/node",
+      "env": {
+        "PATH": "/opt/homebrew/bin:/opt/homebrew/sbin:${env:PATH}"
+      }
     }
   ]
 }

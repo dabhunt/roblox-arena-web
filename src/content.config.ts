@@ -2,6 +2,11 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const faqItem = z.object({
+  question: z.string(),
+  answer: z.string(),
+});
+
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
@@ -13,6 +18,7 @@ const blog = defineCollection({
     category: z.enum(['news', 'listicle', 'guide']),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
+    faqs: z.array(faqItem).default([]),
   }),
 });
 

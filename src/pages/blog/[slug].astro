@@ -1,7 +1,16 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { absoluteUrl, articleJsonLd, itemListJsonLd } from '../../lib/seo';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedPosts from '../../components/RelatedPosts.astro';
+import {
+  absoluteUrl,
+  articleJsonLd,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  itemListJsonLd,
+} from '../../lib/seo';
+import { site } from '../../lib/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -17,6 +26,23 @@ const url = absoluteUrl(`/blog/${post.id}/`);
 const published = post.data.pubDate.toISOString();
 const modified = (post.data.updatedDate ?? post.data.pubDate).toISOString();
 
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const tagSet = new Set(post.data.tags.map((t) => t.toLowerCase()));
+const related = allPosts
+  .filter((p) => p.id !== post.id)
+  .map((p) => ({
+    post: p,
+    score: p.data.tags.reduce((n, t) => n + (tagSet.has(t.toLowerCase()) ? 1 : 0), 0),
+  }))
+  .filter((x) => x.score > 0)
+  .sort((a, b) => b.score - a.score || b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf())
+  .slice(0, 4)
+  .map(({ post: p }) => ({
+    href: `/blog/${p.id}/`,
+    title: p.data.title,
+    description: p.data.description,
+  }));
+
 const jsonLd = [
   articleJsonLd({
     title: post.data.title,
@@ -26,7 +52,16 @@ const jsonLd = [
     dateModified: modified,
     tags: post.data.tags,
   }),
+  breadcrumbJsonLd([
+    { name: site.name, url: absoluteUrl('/') },
+    { name: 'Blog', url: absoluteUrl('/blog/') },
+    { name: post.data.title, url },
+  ]),
 ];
+
+if (post.data.faqs.length > 0) {
+  jsonLd.push(faqJsonLd(post.data.faqs));
+}
 
 if (post.data.category === 'listicle') {
   const headings = post.body?.match(/^##\s+(.+)$/gm) ?? [];
@@ -51,9 +86,17 @@ if (post.data.category === 'listicle') {
   title={post.data.title}
   description={post.data.description}
   canonicalPath={`/blog/${post.id}/`}
+  ogType="article"
   jsonLd={jsonLd}
 >
   <article class="animate-rise">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Blog', href: '/blog/' },
+        { label: post.data.title },
+      ]}
+    />
     <header class="border-b border-white/8 pb-8">
       <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wider text-slate">
         <span class="rounded bg-ink-3 px-2 py-0.5 text-cyan">{post.data.category}</span>
@@ -78,6 +121,21 @@ if (post.data.category === 'listicle') {
       <Content />
     </div>
     {
+      post.data.faqs.length > 0 && (
+        <section class="mt-12 rounded-2xl border border-white/8 bg-ink-3/40 p-6">
+          <h2 class="font-display text-2xl font-bold text-snow">FAQ</h2>
+          <dl class="mt-4 space-y-5">
+            {post.data.faqs.map((faq) => (
+              <div>
+                <dt class="font-semibold text-snow">{faq.question}</dt>
+                <dd class="mt-1 text-sm leading-relaxed text-slate">{faq.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+    {
       post.data.tags.length > 0 && (
         <ul class="mt-10 flex flex-wrap gap-2 border-t border-white/8 pt-6">
           {post.data.tags.map((tag) => (
@@ -86,5 +144,6 @@ if (post.data.category === 'listicle') {
         </ul>
       )
     }
+    <RelatedPosts posts={related} />
   </article>
 </BaseLayout>

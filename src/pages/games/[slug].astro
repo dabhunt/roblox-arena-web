@@ -1,8 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { rps, rpsPlayUrl } from '../../lib/site';
-import { absoluteUrl, videoGameJsonLd, faqJsonLd } from '../../lib/seo';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedPosts from '../../components/RelatedPosts.astro';
+import { rps, rpsPlayUrl, site } from '../../lib/site';
+import { absoluteUrl, videoGameJsonLd, faqJsonLd, breadcrumbJsonLd } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const games = await getCollection('games');
@@ -30,18 +32,42 @@ const rpsFaqs = [
   {
     question: 'Is Rock Paper Switchers a fighting game or a battle royale?',
     answer:
-      'Both. It uses battle royale elimination pressure with fighting-readable rock-paper-scissors combat instead of shooter aim.',
+      'It sits in both lanes at once. It uses battle royale elimination pressure with fighting-readable rock-paper-scissors combat instead of shooter aim.',
   },
   {
     question: 'Is Rock Paper Switchers new and trending on Roblox?',
     answer:
-      'Yes — it is a new fighting / battle royale experience on Roblox built around mind games and party-competitive rounds.',
+      'Yes, Rock Paper Switchers is a new fighting and battle royale experience on Roblox built around mind games and party-competitive rounds.',
   },
   {
     question: 'Where can I play Rock Paper Switchers?',
     answer: `Play on Roblox at ${rps.robloxUrl}`,
   },
 ];
+
+const nameTokens = game.data.name
+  .toLowerCase()
+  .split(/\s+/)
+  .filter((t) => t.length > 2);
+const relatedTags = new Set(
+  [...game.data.relatedTags, ...game.data.genre, ...nameTokens].map((t) => t.toLowerCase()),
+);
+const blogPosts = await getCollection('blog', ({ data }) => !data.draft);
+const related = blogPosts
+  .map((p) => ({
+    post: p,
+    score:
+      p.data.tags.reduce((n, t) => n + (relatedTags.has(t.toLowerCase()) ? 1 : 0), 0) +
+      (p.data.title.toLowerCase().includes(game.data.name.toLowerCase()) ? 3 : 0),
+  }))
+  .filter((x) => x.score > 0)
+  .sort((a, b) => b.score - a.score || b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf())
+  .slice(0, 4)
+  .map(({ post: p }) => ({
+    href: `/blog/${p.id}/`,
+    title: p.data.title,
+    description: p.data.description,
+  }));
 
 const jsonLd = [
   videoGameJsonLd({
@@ -51,6 +77,11 @@ const jsonLd = [
     playUrl: playUrl ?? url,
     genre: game.data.genre,
   }),
+  breadcrumbJsonLd([
+    { name: site.name, url: absoluteUrl('/') },
+    { name: 'Games', url: absoluteUrl('/games/') },
+    { name: game.data.name, url },
+  ]),
 ];
 
 if (isRps) {
@@ -65,6 +96,13 @@ if (isRps) {
   jsonLd={jsonLd}
 >
   <article class="animate-rise">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Games', href: '/games/' },
+        { label: game.data.name },
+      ]}
+    />
     <header class="border-b border-white/8 pb-8">
       <div class="flex flex-wrap items-center gap-2">
         <span
@@ -132,5 +170,7 @@ if (isRps) {
         </section>
       )
     }
+
+    <RelatedPosts posts={related} heading="Related guides and lists" />
   </article>
 </BaseLayout>

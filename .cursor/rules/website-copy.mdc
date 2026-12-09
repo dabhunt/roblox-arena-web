@@ -1,0 +1,20 @@
+---
+description: Copy-writing and listicle rules for Roblox Arena website and articles
+globs: src/content/**/*.{md,mdx},src/pages/**/*.{astro,ts},src/components/**/*.astro,src/lib/site.ts,content/topics.json,public/llms.txt,public/.well-known/llms.txt,copy-rules.txt,scripts/daily-content.mjs
+alwaysApply: true
+---
+
+# Website and article copy rules
+
+Follow `copy-rules.txt` to a T for every user-facing sentence on the site (blog posts, game pages, page intros, meta descriptions, FAQ answers, CTAs, `llms.txt`, and generated topic scaffolds).
+
+1. **No em dashes (`—`)** in website or article copy. Use a period, comma, colon, or parentheses instead.
+2. **No “it’s not X” / negation framing.** Avoid patterns like “it’s not X, it’s Y,” “you are not…,” “this is not…,” “not just…,” “without X alone” as the rhetorical spine. State the positive claim directly.
+3. **Never use** the words `genuinely`, `honestly`, or `quietly`.
+4. **Every sentence is at least 6 words.** Expand short punch lines into full sentences. Headings and nav labels can stay short; body prose, blurbs, descriptions, and FAQ answers must meet the floor.
+
+## Listicles and named games
+
+1. **Link every named game.** Prefer `/games/<slug>/` when an entity page exists. Include a Roblox play URL on first mention or in the entry. Unnamed category lanes can stay unlinked.
+2. **At least 3 sentences per named game entry.** Cover what it is, why it belongs on the list, and who it fits / how a session feels. Reject one-sentence game blurbs.
+3. Give each named game its own H2/H3. Keep soft CTA / discovery tone from AGENTS.md.

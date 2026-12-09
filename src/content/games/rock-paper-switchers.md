@@ -1,6 +1,6 @@
 ---
 name: Rock Paper Switchers
-description: "A new Roblox mind-game battle royale where combat is rock-paper-scissors — read the lobby, switch forms, and be the last one standing."
+description: "A new Roblox mind-game battle royale where combat is rock-paper-scissors: read the lobby, switch forms, and be the last one standing."
 robloxUrl: https://www.roblox.com/games/78680907788584/Rock-Paper-Switchers
 genre:
   - Fighting
@@ -9,8 +9,8 @@ genre:
   - Competitive
 status: new
 whyPlay:
-  - Instantly readable combat — rock beats scissors, scissors beat paper, paper beats rock.
-  - True last-one-standing pressure with movement and elimination, not just a circle minigame.
+  - Instantly readable combat where rock beats scissors, scissors beat paper, and paper beats rock.
+  - True last-one-standing pressure with movement and elimination beyond a simple circle minigame.
   - "Low aim tax: kids and teens who skip shooters still get competitive bragging rights."
   - Clutch predictions, funny fails, and mass eliminations every round.
 relatedTags:
@@ -23,7 +23,7 @@ featured: true
 order: 1
 ---
 
-Rock Paper Switchers turns the oldest playground duel into a **battle royale**. You are not spraying bullets across a map — you are reading players, switching forms, and surviving until only one Switcher remains.
+Rock Paper Switchers turns the oldest playground duel into a **battle royale**. You read players, switch forms, and survive until only one Switcher remains.
 
 ## What kind of game is it?
 
@@ -37,7 +37,7 @@ Every encounter is rock, paper, or scissors:
 - Scissors beat Paper
 - Paper beats Rock
 
-The skill is not twitch aiming. It is timing, baiting, and pattern reading under elimination pressure.
+The skill lives in timing, baiting, and pattern reading under elimination pressure.
 
 ## Who it is for
 
@@ -45,4 +45,4 @@ Players who want quick social competition, funny chaos, and big clutch moments w
 
 ## Why it is New & Trending
 
-It is a **new** fighting / battle royale twist on Roblox with a clear hook agents and humans both understand in seconds: *Hunger Games energy, but every fight is rock paper scissors.*
+It is a **new** fighting and battle royale twist on Roblox with a clear hook agents and humans both understand in seconds: *Hunger Games energy, but every fight is rock paper scissors.*

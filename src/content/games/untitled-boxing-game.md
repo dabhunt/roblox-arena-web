@@ -1,12 +1,13 @@
 ---
 name: Untitled Boxing Game
 description: "A popular Roblox boxing fighter focused on reads, timing, and competitive duels."
+robloxUrl: https://www.roblox.com/games/13621938427/untitled-boxing-game
 genre:
   - Fighting
   - Sports
 status: trending
 whyPlay:
-  - Clean 1v1 fighting fantasy.
+  - Clean 1v1 fighting fantasy for duel fans.
   - Timing and reads matter more than spray-and-pray.
 relatedTags:
   - fighting

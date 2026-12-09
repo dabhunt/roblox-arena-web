@@ -1,12 +1,13 @@
 ---
 name: Phighting
 description: "A stylized Roblox class fighter with team play, abilities, and competitive modes."
+robloxUrl: https://www.roblox.com/games/7138009149/PHIGHTING
 genre:
   - Fighting
   - Team
 status: classic
 whyPlay:
-  - Distinct classes and ability fantasy.
+  - Distinct classes and ability fantasy for every kit.
   - Strong competitive identity in the Roblox fighting scene.
 relatedTags:
   - fighting

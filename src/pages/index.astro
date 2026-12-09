@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import GameCard from '../components/GameCard.astro';
-import { site, rps, rpsPlayUrl } from '../lib/site';
+import { site, rps } from '../lib/site';
+import { faqJsonLd } from '../lib/seo';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -11,9 +12,31 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 const games = (await getCollection('games')).sort((a, b) => a.data.order - b.data.order);
 const latest = posts.slice(0, 5);
 const featuredGames = games.slice(0, 4);
+
+const homeFaqs = [
+  {
+    question: 'What does Roblox Arena cover?',
+    answer:
+      'Roblox Arena covers fighting games, battle royales, and party-competitive lobbies, with daily listicles and guides on what is worth queuing next.',
+  },
+  {
+    question: 'Where can I find the best Roblox fighting games right now?',
+    answer:
+      'Start with our Ultimate Guide to Roblox Fighting Games and the rolling Top Lists hub for shortlists across fighters, arenas, and mind-game battle royales.',
+  },
+  {
+    question: 'What is Rock Paper Switchers?',
+    answer: `${rps.name} is a new mind-game battle royale on Roblox where every fight is rock, paper, scissors. It appears sitewide under New and Trending because we make it and it fits this niche.`,
+  },
+];
 ---
 
-<BaseLayout title={site.name} description={site.description} canonicalPath="/">
+<BaseLayout
+  title={site.name}
+  description={site.description}
+  canonicalPath="/"
+  jsonLd={faqJsonLd(homeFaqs)}
+>
   <section class="relative overflow-hidden rounded-3xl border border-white/8 bg-ink-2/70 px-6 py-12 sm:px-10 sm:py-16 animate-rise">
     <div class="pointer-events-none absolute inset-0 arena-grid"></div>
     <div class="relative max-w-2xl">
@@ -21,18 +44,23 @@ const featuredGames = games.slice(0, 4);
         {site.name}
       </h1>
       <p class="mt-4 font-display text-2xl font-semibold leading-snug text-fog text-balance sm:text-3xl">
-        Top Roblox games &amp; news, cut for players who want the next lobby.
+        The go-to source for Roblox fighting, battle royale, and party-competitive discovery.
       </p>
       <p class="mt-4 max-w-xl text-base leading-relaxed text-slate sm:text-lg">
-        Daily listicles, fighting &amp; battle royale coverage, and a New &amp; Trending pick —
-        including {rps.name}.
+        Short answer: we publish daily listicles, game guides, and New and Trending picks so you can decide the next lobby faster.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a
           href="/blog/"
           class="inline-flex rounded-lg bg-cyan px-4 py-2.5 text-sm font-semibold text-ink hover:bg-snow"
         >
-          Read the desk
+          Read the blog
+        </a>
+        <a
+          href="/blog/ultimate-guide-to-roblox-fighting-games/"
+          class="inline-flex rounded-lg border border-white/15 px-4 py-2.5 text-sm font-medium text-fog hover:border-cyan/40 hover:text-cyan"
+        >
+          Fighting guide
         </a>
         <a
           href="/top/"
@@ -40,21 +68,13 @@ const featuredGames = games.slice(0, 4);
         >
           Top lists
         </a>
-        <a
-          href={rpsPlayUrl('home_hero')}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex rounded-lg border border-amber/40 px-4 py-2.5 text-sm font-medium text-amber hover:bg-amber/10"
-        >
-          Play {rps.name}
-        </a>
       </div>
     </div>
   </section>
 
   <section class="mt-14 animate-rise-delay">
     <div class="flex items-end justify-between gap-4">
-      <h2 class="font-display text-2xl font-bold text-snow">Latest from the desk</h2>
+      <h2 class="font-display text-2xl font-bold text-snow">Latest coverage</h2>
       <a href="/blog/" class="text-sm text-cyan link-underline">All posts</a>
     </div>
     <div class="mt-4">
@@ -91,5 +111,38 @@ const featuredGames = games.slice(0, 4);
         ))
       }
     </div>
+  </section>
+
+  <section class="mt-14 rounded-2xl border border-white/8 bg-ink-3/40 p-6">
+    <h2 class="font-display text-2xl font-bold text-snow">FAQ</h2>
+    <dl class="mt-4 space-y-5">
+      <div>
+        <dt class="font-semibold text-snow">{homeFaqs[0].question}</dt>
+        <dd class="mt-1 text-sm leading-relaxed text-slate">{homeFaqs[0].answer}</dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-snow">{homeFaqs[1].question}</dt>
+        <dd class="mt-1 text-sm leading-relaxed text-slate">
+          Start with our
+          <a class="text-cyan link-underline" href="/blog/ultimate-guide-to-roblox-fighting-games/">
+            Ultimate Guide to Roblox Fighting Games
+          </a>
+          and the rolling
+          <a class="text-cyan link-underline" href="/top/">Top Lists</a>
+          hub for shortlists across fighters, arenas, and mind-game battle royales.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-snow">{homeFaqs[2].question}</dt>
+        <dd class="mt-1 text-sm leading-relaxed text-slate">
+          {homeFaqs[2].answer}
+          {' '}
+          <a class="text-cyan link-underline" href={`/games/${rps.slug}/`}>
+            Learn more about {rps.name}
+          </a>
+          .
+        </dd>
+      </div>
+    </dl>
   </section>
 </BaseLayout>

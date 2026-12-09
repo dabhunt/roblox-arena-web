@@ -1,0 +1,32 @@
+---
+interface PostLink {
+  href: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  posts: PostLink[];
+  heading?: string;
+}
+
+const { posts, heading = 'Related coverage' } = Astro.props;
+---
+
+{
+  posts.length > 0 && (
+    <section class="mt-12 border-t border-white/8 pt-8">
+      <h2 class="font-display text-2xl font-bold text-snow">{heading}</h2>
+      <ul class="mt-4 space-y-3">
+        {posts.map((post) => (
+          <li>
+            <a href={post.href} class="group block">
+              <span class="font-medium text-cyan link-underline group-hover:text-snow">{post.title}</span>
+              <p class="mt-1 text-sm text-slate">{post.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

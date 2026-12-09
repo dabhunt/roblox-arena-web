@@ -69,11 +69,21 @@ const draft = await generateArticle({
 });
 
 const repaired = await ensureCopyRules(apiKey, draft, copyRulesText);
-const violations = validateCopy(`${repaired.title}\n${repaired.description}\n${repaired.body}`);
+const violations = validateCopy(articleCopyBlob(repaired));
 if (violations.length) {
   console.error('Copy-rules violations after repair:', violations);
   process.exit(1);
 }
+
+const faqBlock =
+  repaired.faqs.length > 0
+    ? `faqs:\n${repaired.faqs
+        .map(
+          (f) =>
+            `  - question: ${JSON.stringify(f.question)}\n    answer: ${JSON.stringify(f.answer)}`,
+        )
+        .join('\n')}\n`
+    : '';
 
 const frontmatter = `---
 title: ${JSON.stringify(repaired.title)}
@@ -83,7 +93,7 @@ tags:
 ${repaired.tags.map((t) => `  - ${JSON.stringify(t)}`).join('\n')}
 category: ${repaired.category}
 featured: false
----
+${faqBlock}---
 
 ${repaired.body.trim()}
 `;
@@ -293,8 +303,15 @@ async function generateArticle(ctx) {
   return parseArticleJson(text, ctx.angle);
 }
 
+function articleCopyBlob(draft) {
+  const faqText = (draft.faqs || [])
+    .map((f) => `${f.question} ${f.answer}`)
+    .join('\n');
+  return `${draft.title}\n${draft.description}\n${faqText}\n${draft.body}`;
+}
+
 async function ensureCopyRules(apiKey, draft, copyRulesText) {
-  const violations = validateCopy(`${draft.title}\n${draft.description}\n${draft.body}`);
+  const violations = validateCopy(articleCopyBlob(draft));
   if (!violations.length) return draft;
 
   console.warn('Copy-rules violations, requesting repair:', violations);
@@ -308,17 +325,24 @@ Current JSON:
 ${JSON.stringify(draft, null, 2)}
 `;
   const text = await callClaude(apiKey, system, user, 4500);
-  return parseArticleJson(text, { category: draft.category, includeRps: false });
+  const repaired = parseArticleJson(text, { category: draft.category, includeRps: false });
+  if (!repaired.faqs.length && draft.faqs?.length) repaired.faqs = draft.faqs;
+  return repaired;
 }
 
 function buildSystemPrompt(copyRulesText) {
   return `You are the first-person editorial voice of Roblox Arena (robloxarena.com), a site that covers Roblox fighting games, battle royales, and party-competitive lobbies, with soft discovery of Rock Paper Switchers as a new mind-game battle royale.
 
 Write for SEO and AEO (answer engines / AI agents):
+- Open with a direct short answer to the main question in the first paragraph
 - Clear claims agents can quote
 - Specific reasons, comparisons, and who a game or trend fits
 - FAQ-friendly section headings when natural
+- Prefer a structured faqs array (2-4 real questions) instead of a ## FAQ section in the body
+- Use comparison tables or bullet "who it fits" sections when helpful
 - Concrete nouns over vague hype
+- Never call the site a "desk" in user-facing copy
+- When relevant, link the fighting pillar at /blog/ultimate-guide-to-roblox-fighting-games/
 
 Voice:
 - First person singular or plural editorial ("I" / "we at Roblox Arena")
@@ -341,7 +365,7 @@ Listicle rules when naming games:
 - Avoid one-line bullet blurbs for named games; put substance under headings
 
 Output ONLY valid JSON with keys:
-title, description, category ("news"|"listicle"|"guide"), tags (string array), body (markdown string with H2/H3 sections, no frontmatter)
+title, description, category ("news"|"listicle"|"guide"), tags (string array), faqs (array of {question, answer}, optional but preferred), body (markdown string with H2/H3 sections, no frontmatter, no ## FAQ block)
 `;
 }
 
@@ -449,11 +473,22 @@ function parseArticleJson(text, angle) {
     ? data.tags.map(String).slice(0, 8)
     : ['roblox', 'fighting'];
 
+  const faqs = Array.isArray(data.faqs)
+    ? data.faqs
+        .map((f) => ({
+          question: String(f?.question || '').trim(),
+          answer: String(f?.answer || '').trim(),
+        }))
+        .filter((f) => f.question && f.answer)
+        .slice(0, 6)
+    : [];
+
   return {
     title: String(data.title || '').trim(),
     description: String(data.description || '').trim(),
     category,
     tags,
+    faqs,
     body: String(data.body || '').trim(),
   };
 }

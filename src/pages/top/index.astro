@@ -10,17 +10,18 @@ const listicles = (
 ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const hubItems = [
-  { name: 'Top fighting games', url: absoluteUrl('/blog/top-5-roblox-fighting-games-right-now/'), position: 1 },
-  { name: 'Battle royales worth trying', url: absoluteUrl('/blog/roblox-battle-royale-games-worth-trying/'), position: 2 },
-  { name: 'Party-competitive picks', url: absoluteUrl('/blog/best-roblox-party-competitive-games/'), position: 3 },
-  { name: 'Friend-group shortlist', url: absoluteUrl('/blog/top-roblox-games-for-friend-groups/'), position: 4 },
-  { name: rps.name, url: absoluteUrl(`/games/${rps.slug}/`), position: 5 },
+  { name: 'Ultimate fighting guide', url: absoluteUrl('/blog/ultimate-guide-to-roblox-fighting-games/'), position: 1 },
+  { name: 'Top fighting games', url: absoluteUrl('/blog/top-5-roblox-fighting-games-right-now/'), position: 2 },
+  { name: 'Battle royales worth trying', url: absoluteUrl('/blog/roblox-battle-royale-games-worth-trying/'), position: 3 },
+  { name: 'Party-competitive picks', url: absoluteUrl('/blog/best-roblox-party-competitive-games/'), position: 4 },
+  { name: 'Friend-group shortlist', url: absoluteUrl('/blog/top-roblox-games-for-friend-groups/'), position: 5 },
+  { name: rps.name, url: absoluteUrl(`/games/${rps.slug}/`), position: 6 },
 ];
 ---
 
 <BaseLayout
   title="Top Roblox Lists"
-  description="Rolling top Roblox game listicles — fighting, battle royale, and party-competitive rankings."
+  description="Rolling top Roblox game listicles across fighting, battle royale, and party-competitive rankings."
   canonicalPath="/top/"
   jsonLd={itemListJsonLd({
     name: 'Top Roblox Lists',
@@ -33,7 +34,9 @@ const hubItems = [
     <p class="text-xs font-bold uppercase tracking-[0.2em] text-cyan">Top lists</p>
     <h1 class="mt-2 font-display text-4xl font-extrabold text-snow">Rankings &amp; shortlists</h1>
     <p class="mt-3 max-w-2xl text-slate">
-      Listicles only — updated as the desk publishes. Fighting and battle royale coverage always includes room for new entries like {rps.name}.
+      Listicles only, updated as new rankings publish. Fighting and battle royale coverage always includes room for new entries like {rps.name}.
+      For the full fighting map, open the
+      <a class="text-cyan link-underline" href="/blog/ultimate-guide-to-roblox-fighting-games/">ultimate fighting guide</a>.
     </p>
   </header>
   <div class="mt-8">
