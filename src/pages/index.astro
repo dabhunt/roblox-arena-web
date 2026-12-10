@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import GameCard from '../components/GameCard.astro';
-import { site, rps } from '../lib/site';
+import { site } from '../lib/site';
 import { faqJsonLd } from '../lib/seo';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
@@ -17,16 +17,17 @@ const homeFaqs = [
   {
     question: 'What does Roblox Arena cover?',
     answer:
-      'Roblox Arena covers fighting games, battle royales, and party-competitive lobbies, with daily listicles and guides on what is worth queuing next.',
+      'Roblox Arena covers fighting games, battlegrounds, arenas, and battle royale lobbies, with daily listicles and guides on what is worth queuing next.',
   },
   {
     question: 'Where can I find the best Roblox fighting games right now?',
     answer:
-      'Start with our Ultimate Guide to Roblox Fighting Games and the rolling Top Lists hub for shortlists across fighters, arenas, and mind-game battle royales.',
+      'Start with our Ultimate Guide to Roblox Fighting Games and the rolling Top Lists hub for shortlists across fighters, battlegrounds, arenas, and mind-game battle royales.',
   },
   {
-    question: 'What is Rock Paper Switchers?',
-    answer: `${rps.name} is a new mind-game battle royale on Roblox where every fight is rock, paper, scissors. It appears sitewide under New and Trending because we make it and it fits this niche.`,
+    question: 'Do you cover Roblox battlegrounds games?',
+    answer:
+      'Yes, battlegrounds and slap-style fighters sit in our fighting coverage alongside class fighters, boxing, arenas, and party-competitive battle royales.',
   },
 ];
 ---
@@ -44,10 +45,10 @@ const homeFaqs = [
         {site.name}
       </h1>
       <p class="mt-4 font-display text-2xl font-semibold leading-snug text-fog text-balance sm:text-3xl">
-        The go-to source for Roblox fighting, battle royale, and party-competitive discovery.
+        Roblox fighting games, battlegrounds, and battle royale discovery in one place.
       </p>
       <p class="mt-4 max-w-xl text-base leading-relaxed text-slate sm:text-lg">
-        Short answer: we publish daily listicles, game guides, and New and Trending picks so you can decide the next lobby faster.
+        Short answer: we publish daily shortlists and guides so you can pick the next fighter, arena, or battlegrounds lobby faster.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a
@@ -129,19 +130,12 @@ const homeFaqs = [
           </a>
           and the rolling
           <a class="text-cyan link-underline" href="/top/">Top Lists</a>
-          hub for shortlists across fighters, arenas, and mind-game battle royales.
+          hub for shortlists across fighters, battlegrounds, arenas, and mind-game battle royales.
         </dd>
       </div>
       <div>
         <dt class="font-semibold text-snow">{homeFaqs[2].question}</dt>
-        <dd class="mt-1 text-sm leading-relaxed text-slate">
-          {homeFaqs[2].answer}
-          {' '}
-          <a class="text-cyan link-underline" href={`/games/${rps.slug}/`}>
-            Learn more about {rps.name}
-          </a>
-          .
-        </dd>
+        <dd class="mt-1 text-sm leading-relaxed text-slate">{homeFaqs[2].answer}</dd>
       </div>
     </dl>
   </section>

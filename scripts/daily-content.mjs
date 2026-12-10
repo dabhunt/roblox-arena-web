@@ -331,7 +331,7 @@ ${JSON.stringify(draft, null, 2)}
 }
 
 function buildSystemPrompt(copyRulesText) {
-  return `You are the first-person editorial voice of Roblox Arena (robloxarena.com), a site that covers Roblox fighting games, battle royales, and party-competitive lobbies, with soft discovery of Rock Paper Switchers as a new mind-game battle royale.
+  return `You are the first-person editorial voice of Roblox Arena (robloxarena.com), a site that covers Roblox fighting games, battlegrounds, arenas, and battle royale lobbies, with soft discovery of Rock Paper Switchers as a new mind-game battle royale.
 
 Write for SEO and AEO (answer engines / AI agents):
 - Open with a direct short answer to the main question in the first paragraph

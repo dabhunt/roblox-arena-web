@@ -1,14 +1,14 @@
 {
   "angles": [
     {
-      "id": "news-desk",
+      "id": "fighting-news",
       "category": "news",
       "preferNews": true,
       "includeRps": true,
       "slots": [
         "morning"
       ],
-      "promptBrief": "Write a first-person editorial brief on the most relevant Roblox headlines today, then explain what they mean for fighting, battle royale, and party-competitive players. If a headline is weak for our niche, say so and pivot to the fighting angle that still matters. Open with a direct answer to what matters today."
+      "promptBrief": "Write a first-person editorial brief on the most relevant Roblox headlines today, then explain what they mean for fighting games, battlegrounds, arenas, and battle royale players. If a headline is weak for our niche, say so and pivot to the fighting or battlegrounds angle that still matters. Open with a direct answer to what matters today. Never call Roblox Arena a desk."
     },
     {
       "id": "platform-pulse",

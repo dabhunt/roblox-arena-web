@@ -3,7 +3,7 @@ export const site = {
   domain: 'robloxarena.com',
   url: 'https://robloxarena.com',
   description:
-    'Best Roblox fighting games, battle royale lists, and party-competitive picks, with daily guides on what is worth queuing next.',
+    'Best Roblox fighting games, battlegrounds, arenas, and battle royale lists, with daily guides on what is worth queuing next.',
   locale: 'en_US',
   twitter: '',
 } as const;
